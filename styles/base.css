@@ -1,0 +1,45 @@
+/* COSMIC VOYAGER - Base Styles */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-space-black);
+  color: var(--color-text-white);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+h1 { font-size: clamp(3rem, 10vw, 9rem); }
+h2 { font-size: clamp(2rem, 5vw, 6rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 3.5rem); }
+h4 { font-size: 2rem; }
+h5 { font-size: 1.75rem; color: var(--color-accent-purple);letter-spacing: 4px; }
+
+p { max-width: 50ch; color: var(--color-accent-purple); font-size: 1.125rem; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  min-height: 100vh;
+  padding: 6rem 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; height: auto; }

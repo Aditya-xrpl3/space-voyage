@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cosmic Voyager - Future of Space Tourism">
+  <title>Cosmic Voyager | Space Tourism</title>
+  
+  <!-- Fonts (Premium Selection) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Bellefair&display=swap" rel="stylesheet">
+  
+  <!-- GSAP for Advanced Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- THREE.JS Canvas Container -->
+  <div id="three-container"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <span class="loader-text">LAUNCHING</span>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <nav class="navbar">
+    <a href="#" class="nav-logo glow-on-hover">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fff"/><path fill="#0B0D17" d="M24 0c0 16-8 24-24 24 15.718.114 23.718 8.114 24 24 0-16 8-24 24-24-16 0-24-8-24-24z"/></svg>
+    </a>
+    <div class="nav-line"></div>
+    <ul class="nav-menu">
+      <li><a href="#home" class="nav-link active"><span>00</span> Home</a></li>
+      <li><a href="#destination" class="nav-link"><span>01</span> Destination</a></li>
+      <li><a href="#technology" class="nav-link"><span>02</span> Technology</a></li>
+      <li><a href="#booking" class="nav-link"><span>03</span> Booking</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="21" fill="#D0D6F9"><path d="M0 0h24v3H0zm0 9h24v3H0zm0 9h24v3H0z"/></svg>
+    </button>
+  </nav>
+
+  <!-- HERO SECTION - ENHANCED -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-lines"></div>
+    
+    <div class="container hero-container">
+      <div class="hero-content">
+        <!-- Badge -->
+        <div class="hero-badge animate-fade-up">
+          <span class="badge-dot"></span>
+          <span>Mission Status: READY FOR LAUNCH</span>
+        </div>
+        
+        <!-- Main Headline -->
+        <div class="hero-headline">
+          <h5 class="hero-subtitle animate-fade-up">WELCOME TO THE FUTURE OF</h5>
+          <h1 class="hero-title">
+            <span class="title-line animate-reveal">SPACE</span>
+            <span class="title-line animate-reveal gradient-text">TOURISM</span>
+          </h1>
+        </div>
+
+        <!-- Description -->
+        <p class="hero-desc animate-fade-up">
+          The first commercial space travel company offering <br>
+          <span class="highlight">interplanetary voyages</span> to Mars, Europa, and Titan.
+        </p>
+
+        <!-- Stats Counter -->
+        <div class="hero-stats animate-fade-up">
+          <div class="stat-item">
+            <span class="stat-number" data-count="2088">0</span>
+            <span class="stat-label">LAUNCH YEAR</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="147">0</span>
+            <span class="stat-label">MISSIONS PLANNED</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="3">0</span>
+            <span class="stat-label">DESTINATIONS</span>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta animate-fade-up">
+          <a href="#booking" class="btn-primary magnetic">
+            <span>Book Your Seat</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#destination" class="btn-secondary magnetic">
+            <span>Explore Destinations</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual (Right Side) -->
+      <div class="hero-visual">
+        <div class="orbit-ring orbit-1"></div>
+        <div class="orbit-ring orbit-2"></div>
+        <div class="orbit-ring orbit-3"></div>
+        <div class="explore-btn magnetic">
+          <span>EXPLORE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator animate-fade-up">
+      <div class="scroll-line"></div>
+      <span>SCROLL TO DISCOVER</span>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destination" class="section">
+    <div class="container">
+      <h5 class="reveal"><span style="opacity:0.25; margin-right: 1rem;">01</span> Pick your destination</h5>
+      
+      <div class="destination-content reveal" style="margin-top: 4rem;">
+        <div class="planet-3d-note">
+          <p style="color: var(--color-accent-cyan); font-size: 0.9rem;">👆 Look at the 3D planet - drag to rotate, click destination to change!</p>
+        </div>
+
+        <div class="planet-info">
+          <div class="planet-nav" role="tablist">
+            <button class="planet-btn active" role="tab" aria-selected="true" aria-controls="mars-tab">Mars</button>
+            <button class="planet-btn" role="tab" aria-selected="false" aria-controls="europa-tab">Europa</button>
+            <button class="planet-btn" role="tab" aria-selected="false" aria-controls="titan-tab">Titan</button>
+          </div>
+
+          <article id="mars-tab" role="tabpanel">
+            <h2>Mars</h2>
+            <p>Don't forget to pack your hiking boots. You'll need them to tackle Olympus Mons, the tallest planetary mountain in our solar system.</p>
+            <div class="stats-grid glass-card">
+              <div><span class="stat-label">Avg. Distance</span><span class="stat-value">225 Mil. km</span></div>
+              <div><span class="stat-label">Est. Travel Time</span><span class="stat-value">9 Months</span></div>
+            </div>
+          </article>
+          
+          <article id="europa-tab" role="tabpanel" hidden>
+            <h2>Europa</h2>
+            <p>The smallest of the four Galilean moons orbiting Jupiter. Europa has a smooth and bright surface of ice, hiding a vast ocean beneath.</p>
+            <div class="stats-grid glass-card">
+              <div><span class="stat-label">Avg. Distance</span><span class="stat-value">628 Mil. km</span></div>
+              <div><span class="stat-label">Est. Travel Time</span><span class="stat-value">3 Years</span></div>
+            </div>
+          </article>
+          
+          <article id="titan-tab" role="tabpanel" hidden>
+            <h2>Titan</h2>
+            <p>The only moon known to have a dense atmosphere other than Earth. Titan offers stunning views of Saturn's rings from its surface.</p>
+            <div class="stats-grid glass-card">
+              <div><span class="stat-label">Avg. Distance</span><span class="stat-value">1.6 Bil. km</span></div>
+              <div><span class="stat-label">Est. Travel Time</span><span class="stat-value">7 Years</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section id="technology" class="section">
+    <div class="container">
+      <h5 class="reveal"><span style="opacity:0.25; margin-right: 1rem;">02</span> Space Launch 101</h5>
+      
+      <div class="tech-grid reveal" style="margin-top: 4rem;">
+        <div class="tech-nav" role="tablist">
+          <button class="tech-btn active" role="tab" aria-selected="true" aria-controls="tech-1">1</button>
+          <button class="tech-btn" role="tab" aria-selected="false" aria-controls="tech-2">2</button>
+          <button class="tech-btn" role="tab" aria-selected="false" aria-controls="tech-3">3</button>
+        </div>
+
+        <div class="tech-content">
+          <article id="tech-1" role="tabpanel">
+            <h5>The Terminology...</h5>
+            <h3>Launch Vehicle</h3>
+            <p>A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a payload from Earth's surface to space. Our WEB-X carrier rocket is the most powerful in operation.</p>
+          </article>
+          <article id="tech-2" role="tabpanel" hidden>
+            <h5>The Terminology...</h5>
+            <h3>Spaceport</h3>
+            <p>A spaceport is a site for launching spacecraft. Based in the famous Cape Canaveral, our spaceport is ideally situated to take advantage of the Earth's rotation.</p>
+          </article>
+          <article id="tech-3" role="tabpanel" hidden>
+            <h5>The Terminology...</h5>
+            <h3>Space Capsule</h3>
+            <p>A space capsule is a spacecraft that uses a blunt-body reentry capsule to reenter Earth's atmosphere. Our capsule is where you'll spend your time during flight.</p>
+          </article>
+        </div>
+
+        <div class="tech-image">
+          <div id="rocket-container" style="width: 300px; height: 400px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="section">
+    <div class="container center-content">
+      <h5 class="reveal"><span style="opacity:0.25; margin-right: 1rem;">03</span> Book your flight</h5>
+      
+      <div class="booking-container glass-card reveal" style="margin-top: 4rem;">
+        <form class="booking-form">
+            <div class="form-group">
+                <label>Mission Commander Name</label>
+                <input type="text" placeholder="e.g. Buck Rogers">
+            </div>
+            <div class="form-group">
+                <label>Destination</label>
+                <select>
+                    <option>Mars - Red Planet Expedition</option>
+                    <option>Europa - Icy Mystery Tour</option>
+                    <option>Titan - Saturn's Jewel</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Launch Date</label>
+                <input type="date">
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; height: 60px; font-size: 1.2rem; margin-top: 1rem;">
+              <span>Reserve Your Seat</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+        <p>COSMIC VOYAGER © 2088 | ZIGOAT PROJECT</p>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/hero-animations.js"></script>
+</body>
+</html>
